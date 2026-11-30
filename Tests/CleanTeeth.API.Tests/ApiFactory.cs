@@ -7,11 +7,15 @@ namespace CleanTeeth.API.Tests;
 
 public sealed class ApiFactory : WebApplicationFactory<Program>
 {
-    private const string DatabaseServer = ".";
+    private static readonly string ConnectionString = BuildConnectionString();
 
-    private const string ConnectionString =
-        "Server=" + DatabaseServer + ";Database=CleanTeethApiTests;" +
-        "Trusted_Connection=True;TrustServerCertificate=True;";
+    private static string BuildConnectionString()
+    {
+        var serverConnection = Environment.GetEnvironmentVariable("CLEAN_TEETH_SQLSERVER")
+            ?? @"Server=.;Trusted_Connection=True;TrustServerCertificate=True;";
+
+        return $"{serverConnection.TrimEnd(';')};Database=CleanTeethApiTests;";
+    }
 
     public static CleanTeethDbContext CreateContext()
     {

@@ -45,3 +45,14 @@ dotnet ef database update --project Infrastructure/CleanTeeth.Persistence/CleanT
 ```
 
 La misma variable `ConnectionStrings__CleanTeethConnectionString` debe estar definida antes de ejecutar la actualización de base de datos.
+
+## Pruebas de integración con SQL Server
+
+Las pruebas de Persistence borran y vuelven a crear `CleanTeethTests`; las pruebas de API hacen lo mismo con `CleanTeethApiTests`. No uses esas bases para datos que quieras conservar. Para ejecutar las tres pruebas de persistencia desde Linux contra un SQL Server accesible por Tailscale:
+
+```bash
+export CLEAN_TEETH_SQLSERVER='Server=100.116.168.99,1433;User Id=TU_USUARIO_SQL;Password=TU_CLAVE;TrustServerCertificate=True;Encrypt=False'
+dotnet test Tests/CleanTeeth.Persistence.Tests/CleanTeeth.Persistence.Tests.csproj
+```
+
+El servidor debe aceptar conexiones TCP por ese puerto y el usuario SQL debe poder crear y eliminar bases. Al terminar, en SSMS actualiza la lista de bases y revisa `CleanTeethTests` → Tables → `dbo.DentalOffices`; las pruebas la dejan con la fila `Consultorio Norte`.
