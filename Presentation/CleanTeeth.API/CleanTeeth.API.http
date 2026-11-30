@@ -1,0 +1,55 @@
+@CleanTeeth.API_HostAddress = http://localhost:5068
+
+### 1. Crear un consultorio (la respuesta incluye el ID y Location)
+POST {{CleanTeeth.API_HostAddress}}/api/dentaloffices
+Content-Type: application/json
+
+{
+  "name": "Consultorio Glen"
+}
+
+### 2. Consultar un consultorio existente (reemplaza el GUID de ejemplo con el ID del POST)
+GET {{CleanTeeth.API_HostAddress}}/api/dentaloffices/0195f3a2-0000-7000-8000-000000000001
+Accept: application/json
+
+### 3. Consultar un ID inexistente (404 con cuerpo error)
+GET {{CleanTeeth.API_HostAddress}}/api/dentaloffices/0195f3a2-0000-7000-8000-000000000002
+Accept: application/json
+
+### 4. Enviar un nombre vacío (400 con errors)
+POST {{CleanTeeth.API_HostAddress}}/api/dentaloffices
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+### 5. Enviar solo espacios (400 con errors)
+POST {{CleanTeeth.API_HostAddress}}/api/dentaloffices
+Content-Type: application/json
+
+{
+  "name": "   "
+}
+
+### 6. Omitir name (400 de deserialización/validación automática)
+POST {{CleanTeeth.API_HostAddress}}/api/dentaloffices
+Content-Type: application/json
+
+{}
+
+### 7. Enviar 151 caracteres (400 con errors)
+POST {{CleanTeeth.API_HostAddress}}/api/dentaloffices
+Content-Type: application/json
+
+{
+  "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}
+
+### 8. Usar un ID que no tiene formato Guid (404 de enrutamiento)
+GET {{CleanTeeth.API_HostAddress}}/api/dentaloffices/abc
+Accept: application/json
+
+### 9. Listar todos los consultorios
+GET {{CleanTeeth.API_HostAddress}}/api/dentaloffices
+Accept: application/json
