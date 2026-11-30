@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\CleanTeeth.Application\CleanTeeth.Application.csproj" />
+    <ProjectReference Include="..\..\Core\CleanTeeth.Application\CleanTeeth.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>
